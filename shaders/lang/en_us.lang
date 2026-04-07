@@ -1,0 +1,20 @@
+option.SHOW_ENTITY=Show Entity
+option.SHOW_ENTITY.comment=Toggle visibility of entity bodies (players, mobs, etc.)
+
+option.SHOW_ARMOR=Show Armor
+option.SHOW_ARMOR.comment=Toggle visibility of armor pieces on entities
+
+option.SHOW_ITEMS=Show Items (Vanilla Only)
+option.SHOW_ITEMS.comment=Toggle visibility of held and non-armor vanilla items (swords, tools, etc.). Modded items may not be affected.
+
+option.COLOR_ARMOR=Color Armor
+option.COLOR_ARMOR.comment=Colors each armor piece a different color. Helmets: Red, Chestplates: Green, Leggings: Blue, Boots: Yellow, Animal Armor: Magenta
+
+value.SHOW_ENTITY.On=On
+value.SHOW_ENTITY.Off=Off
+value.SHOW_ARMOR.On=On
+value.SHOW_ARMOR.Off=Off
+value.SHOW_ITEMS.On=On
+value.SHOW_ITEMS.Off=Off
+value.COLOR_ARMOR.On=On
+value.COLOR_ARMOR.Off=Off
