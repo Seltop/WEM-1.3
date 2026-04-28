@@ -16,7 +16,16 @@ in vec2 texcoord;
 layout(location = 0) out vec4 entityMask;
 
 void main(){
-    if(entityId == 1 || texture(gtexture, texcoord).a < 0.01){
+    vec4 tex = texture(gtexture, texcoord);
+    if(entityId == 1 || tex.a < 0.01){
+        discard;
+    }
+
+    // Drop the vanilla entity drop-shadow. The shadow.png texture is a pure-black
+    // circular alpha gradient, so any sample of it has RGB ≈ 0; real entity textures
+    // virtually never have all three channels near zero on a fragment that also
+    // passes the alpha test. Cheap and robust.
+    if(tex.r + tex.g + tex.b < 0.02){
         discard;
     }
 
