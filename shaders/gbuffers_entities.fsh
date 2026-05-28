@@ -21,11 +21,11 @@ void main(){
         discard;
     }
 
-    // Drop the vanilla entity drop-shadow. The shadow.png texture is a pure-black
-    // circular alpha gradient, so any sample of it has RGB ≈ 0; real entity textures
-    // virtually never have all three channels near zero on a fragment that also
-    // passes the alpha test. Cheap and robust.
-    if(tex.r + tex.g + tex.b < 0.02){
+    ivec2 texSize = textureSize(gtexture, 0);
+    float skinProbeAlpha = texelFetch(gtexture, max(texSize / 8, ivec2(0)), 0).a;
+    bool skinLikeTexture = (texSize.x >= 64) && ((texSize.x == texSize.y) || (texSize.x == texSize.y * 2)) && (skinProbeAlpha > 0.999);
+    bool blackShadowFallback = (tex.r + tex.g + tex.b < 0.02) && !skinLikeTexture;
+    if(blackShadowFallback){
         discard;
     }
 
